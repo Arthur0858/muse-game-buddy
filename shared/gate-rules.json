@@ -1,0 +1,118 @@
+{
+  "version": 2,
+  "productVersion": "2.1.0",
+  "description": "手機版正式 MVP v1.0.0 防打擾與省用量畫面差異閘門（自動陪看）。每 1.5 秒抽一張 64×36 縮小灰階圖比對；激戰安靜；停頓或切換穩定後、且過 25 秒冷卻、一分鐘內自動插話未滿 2 次才送圖；玩家主動按「看一下畫面」一律通過。",
+  "sampling": {
+    "intervalMs": 1500,
+    "thumbWidth": 64,
+    "thumbHeight": 36,
+    "grayscale": "luma = 0.299R + 0.587G + 0.114B",
+    "diffMetric": "mean absolute difference / 255，範圍 0～1"
+  },
+  "thresholds": {
+    "stillMax": 0.035,
+    "sceneChangeMin": 0.12,
+    "intenseMin": 0.25
+  },
+  "timing": {
+    "stillSamplesForPause": 3,
+    "settleSamplesAfterChange": 2,
+    "cooldownMs": 25000,
+    "maxAutoSendsPerMinute": 2
+  },
+  "send": {
+    "jpegMaxWidth": 576,
+    "jpegQuality": 0.72,
+    "jpegTargetBytes": [
+      15000,
+      184320
+    ],
+    "jpegMaxBytes": 2097152,
+    "dedupeDiffMax": 0.02,
+    "focusSettleMs": 400
+  },
+  "paths": {
+    "chat": {
+      "label": "語音／聊聊",
+      "withImage": false,
+      "note": "快路徑：純閒聊、抱怨、問攻略概念，不附圖。v1.2.1 主按鈕「語音／聊聊」：支援 SpeechRecognition 時直接轉文字送出；不支援時（Android Muse WebView）聚焦輸入框，請使用者用手機鍵盤麥克風轉文字後送出。Seeker 實測純文字回覆約 4.1 秒開始播報。"
+    },
+    "look": {
+      "label": "看一下畫面",
+      "withImage": true,
+      "note": "看圖路徑：附一張最寬 576、品質 0.72 的壓縮 JPEG；鏡頭剛開啟時先等約 400 ms 讓自動對焦穩定"
+    },
+    "auto": {
+      "label": "自動陪看",
+      "withImage": true,
+      "note": "閘門決定送出時附壓縮 JPEG"
+    }
+  },
+  "rules": [
+    {
+      "id": "invalid",
+      "when": "縮圖為空、長度不符或含非數字",
+      "action": "不送，記錄異常"
+    },
+    {
+      "id": "user-ask",
+      "when": "玩家主動按「看一下畫面」",
+      "action": "強制通過：立刻壓縮一張 JPEG 送出，不受激戰、冷卻與去重限制"
+    },
+    {
+      "id": "intense",
+      "when": "相鄰兩張差異 >= intenseMin",
+      "action": "視為激戰，安靜，不送"
+    },
+    {
+      "id": "scene-change",
+      "when": "差異 >= sceneChangeMin 且 < intenseMin",
+      "action": "記為場景切換，等畫面穩定 settleSamplesAfterChange 次後再判斷"
+    },
+    {
+      "id": "pause",
+      "when": "差異 <= stillMax 連續 stillSamplesForPause 次",
+      "action": "視為停頓（選單、對話、讀取），同一段停頓只考慮送一次"
+    },
+    {
+      "id": "cooldown",
+      "when": "自動送圖距上次送圖 < cooldownMs（25000）",
+      "action": "抑制，不送"
+    },
+    {
+      "id": "rate-limit",
+      "when": "一分鐘內自動送圖已達 maxAutoSendsPerMinute（2）",
+      "action": "抑制，不送"
+    },
+    {
+      "id": "dedupe",
+      "when": "目前畫面與上次送出的畫面差異 <= dedupeDiffMax",
+      "action": "同一畫面不重送"
+    }
+  ],
+  "notes": [
+    "v1.0.0 依 Solana Mobile Seeker（Android 16）實測調整：含圖回覆約 36 秒、純文字約 4.5 秒，因此冷卻由 20 秒改為 25 秒、每分鐘自動插話上限由 3 次改為 2 次，送圖由最寬 640／品質 0.6 改為最寬 384／品質 0.55。",
+    "「按住聊聊」不附圖，也不經過閘門；它不會改變自動陪看的冷卻計時。",
+    "門檻是設計值，需依手機實測的鏡頭晃動、反光與摩爾紋調整。",
+    "手機立在支架上拍電視、掌機或電腦螢幕；拍不到同一支手機自己的遊戲畫面。",
+    "v1.2.1 依 Seeker 真機實測調整：384／0.55 的看圖回覆「畫面有點糊」，改為最寬 576／品質 0.72，鏡頭剛開啟時等約 400 ms 對焦；MediaRecorder 錄音交給 Muse 會卡 159 秒逾時，主按鈕改為「語音／聊聊」走文字快路徑，按鍵錄音只留在進階診斷第 2 項做硬體檢測。"
+  ],
+  "modes": {
+    "description": "v1.2.0 場景模式與自動陪看的關係。閘門本身的門檻、25 秒冷卻與每分鐘 2 次上限不變，只是 daily 與 life_assist 不啟動閘門。",
+    "gaming": {
+      "autoWatchAllowed": true,
+      "cameraDefaultOn": false,
+      "note": "與 v1.1.0 相同：使用者打開「自動陪看」後，激戰安靜，停頓或切場穩定後才送圖。"
+    },
+    "daily": {
+      "autoWatchAllowed": false,
+      "cameraDefaultOn": false,
+      "note": "切到日常閒聊時停掉自動陪看並關閉鏡頭；只有使用者按「拍一張給你看」時單次開鏡頭拍一張，送完再關。"
+    },
+    "life_assist": {
+      "autoWatchAllowed": false,
+      "cameraDefaultOn": false,
+      "note": "關閉自動插話；使用者主動按「看一下畫面」時才開後鏡頭擷取 576px JPEG，主動看畫面仍強制通過閘門。"
+    }
+  }
+}

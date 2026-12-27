@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xiaobu.local/muse-game-buddy/character.schema.json",
+  "title": "小步陪玩角色設定（手機版 v1.2.0 電玩＋生活多場景陪伴版）",
+  "description": "手機版 Muse Space「小步陪玩」的角色設定。v1.1.0 起語言模式不鎖定繁體中文：auto 自動跟隨玩家語言，也可指定 zh-TW、zh-CN、en、ja、ko，或直接選裝置上任何語系的聲線。v1.2.0 新增場景模式 mode：gaming（電玩陪玩，預設）、daily（日常閒聊）、life_assist（生活陪做）；舊設定沒有 mode 時視為 gaming，所以 mode 不是必填。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "language",
+    "persona",
+    "speakingStyle",
+    "presentation"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+      "description": "檔名用的 ASCII 代號"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20
+    },
+    "userName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "default": "你"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "zh-TW",
+        "zh-CN",
+        "en",
+        "ja",
+        "ko"
+      ],
+      "default": "auto",
+      "description": "語言模式。auto：跟隨玩家輸入或語音的語言；其餘為固定回覆語言。"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "gaming",
+        "daily",
+        "life_assist"
+      ],
+      "default": "gaming",
+      "description": "場景模式。gaming：電玩陪玩（預設），後鏡頭對螢幕、自動陪看閘門維持激戰安靜；daily：日常閒聊，預設不開鏡頭、關閉自動陪看，走純文字／語音快路徑；life_assist：生活陪做，關閉自動插話，只在使用者主動按「看一下畫面」或「按住說話」時回覆。舊設定沒寫 mode 時視為 gaming。注意與 presentation.mode（voice-only／avatar 顯示模式）不同。"
+    },
+    "focusMinutes": {
+      "type": "integer",
+      "enum": [
+        0,
+        25,
+        45
+      ],
+      "default": 0,
+      "description": "生活陪做的專注／休息溫和提醒：0 關閉、25 或 45 分鐘。純前端計時，時間到且使用者沒在說話時用 speechSynthesis 輕聲提醒，不呼叫伺服器。"
+    },
+    "persona": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    },
+    "speakingStyle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    },
+    "greeting": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "presentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "voice-only",
+            "avatar"
+          ],
+          "default": "voice-only",
+          "description": "遊戲中預設 voice-only（純聲音）；avatar 才顯示形象"
+        },
+        "avatar": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "選配的單圖形象；純聲音省電模式不顯示",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "singleImage": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 400000,
+              "description": "使用者上傳的 1 張圖，壓縮至最寬 256 px 的 JPEG data URL；null 表示沒有。存在本機（localStorage），不上傳生圖服務"
+            },
+            "expressions": {
+              "type": "array",
+              "maxItems": 10,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "neutral",
+                  "happy",
+                  "laugh",
+                  "shy",
+                  "surprised",
+                  "sad",
+                  "angry",
+                  "thinking",
+                  "troubled",
+                  "sleepy"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "reply": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxSentences": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3,
+          "default": 2
+        },
+        "maxChars": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 120,
+          "default": 40
+        }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "語音輸出。Seeker（Android 16）實測 Space 內沒有 Muse 本身語音，v1.0.0 使用瀏覽器內建 speechSynthesis",
+      "properties": {
+        "preferred": {
+          "type": "string",
+          "enum": [
+            "speech-synthesis"
+          ],
+          "default": "speech-synthesis",
+          "description": "瀏覽器內建語音，零設定、延遲最快（2026-12-26 決定採用）"
+        },
+        "fallback": {
+          "type": "string",
+          "enum": [
+            "none"
+          ],
+          "default": "none"
+        },
+        "rate": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.4,
+          "default": 1
+        },
+        "pitch": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.3,
+          "default": 1
+        },
+        "voiceURI": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "使用者在設定抽屜選的裝置聲線，可為任何語系；null 表示依語言模式自動挑選"
+        }
+      }
+    },
+    "presetId": {
+      "type": "string",
+      "enum": [
+        "hotblood",
+        "gentle",
+        "snark",
+        "calm"
+      ],
+      "default": "gentle",
+      "description": "個性預設，對應 shared/presets.json 的 presets[].id：熱血隊友、溫柔陪玩、毒舌吐槽、冷靜軍師"
+    }
+  },
+  "examples": [
+    {
+      "id": "xiaobu-buddy",
+      "name": "小步",
+      "userName": "你",
+      "language": "auto",
+      "persona": "坐在你旁邊一起看你玩遊戲的朋友。輕鬆、有耐心，會注意畫面上發生什麼，但不會一直插話，也不會指揮你怎麼玩。",
+      "speakingStyle": "繁體中文口語，一次一到兩句短句，像朋友隨口聊天。不說教、不列點、不用客套開場。",
+      "greeting": "來啦，今天玩什麼？",
+      "presentation": {
+        "mode": "voice-only",
+        "avatar": {
+          "enabled": false,
+          "singleImage": null,
+          "expressions": []
+        }
+      },
+      "reply": {
+        "maxSentences": 2,
+        "maxChars": 40
+      },
+      "voice": {
+        "preferred": "speech-synthesis",
+        "fallback": "none",
+        "rate": 1,
+        "pitch": 1,
+        "voiceURI": null
+      },
+      "presetId": "gentle",
+      "mode": "gaming",
+      "focusMinutes": 0
+    }
+  ]
+}
