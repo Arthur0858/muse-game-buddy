@@ -94,6 +94,18 @@
 
 ---
 
+## Learn More
+
+- [Usage examples](docs/USAGE-EXAMPLES.md): gaming, daily chat, life assist, share codes, upgrades, and bug reports.
+- [Architecture diagrams (Mermaid)](docs/ARCHITECTURE.md): components, the auto-watch gate, and the turn lifecycle.
+- [3-minute phone check](VERIFY-CHECKLIST.md)
+
+## More from Xiaobu Studio
+
+- [Xiaobu Studio website](https://xiaobu-studio.pages.dev/?utm_source=github&utm_medium=muse_game_buddy&utm_campaign=oss_readme)
+- [Free browser tools](https://xiaobu-studio.pages.dev/tools/?utm_source=github&utm_medium=muse_game_buddy&utm_campaign=oss_readme)
+- [Free 10-point AI quota self-check list](https://xiaobu-studio.pages.dev/free-checklist/?utm_source=github&utm_medium=muse_game_buddy&utm_campaign=oss_readme)
+
 ## Development
 
 ```bash

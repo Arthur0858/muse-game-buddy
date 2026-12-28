@@ -94,6 +94,18 @@
 
 ---
 
+## さらに詳しく
+
+- [使用例](docs/USAGE-EXAMPLES.md)（英語）：ゲーム同伴、日常会話、生活サポート、キャラクター共有コード、アップグレード、不具合報告。
+- [アーキテクチャ図（Mermaid）](docs/ARCHITECTURE.md)（英語）：構成要素、自動見守りゲート、1 回のやり取りの流れ。
+- [スマホ実機チェック：約 3 分](VERIFY-CHECKLIST.md)
+
+## 小步造物の無料リソース
+
+- [小步造物ウェブサイト](https://xiaobu-studio.pages.dev/?utm_source=github&utm_medium=muse_game_buddy&utm_campaign=oss_readme)
+- [無料ブラウザツール](https://xiaobu-studio.pages.dev/tools/?utm_source=github&utm_medium=muse_game_buddy&utm_campaign=oss_readme)
+- [無料 AI クレジット 10 項目セルフチェックリスト](https://xiaobu-studio.pages.dev/free-checklist/?utm_source=github&utm_medium=muse_game_buddy&utm_campaign=oss_readme)
+
 ## 開発
 
 ```bash

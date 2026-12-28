@@ -94,6 +94,18 @@
 
 ---
 
+## 延伸閱讀
+
+- [使用範例](docs/USAGE-EXAMPLES.md)（英文）：電玩陪玩、日常閒聊、生活陪做、角色分享碼、升級與問題回報。
+- [架構圖（Mermaid）](docs/ARCHITECTURE.md)（英文）：元件、自動陪看閘門與一次對話的流程。
+- [手機實機測試：約 3 分鐘](VERIFY-CHECKLIST.md)
+
+## 小步造物的其他免費資源
+
+- [小步造物網站](https://xiaobu-studio.pages.dev/?utm_source=github&utm_medium=muse_game_buddy&utm_campaign=oss_readme)
+- [免費網頁工具](https://xiaobu-studio.pages.dev/tools/?utm_source=github&utm_medium=muse_game_buddy&utm_campaign=oss_readme)
+- [免費 10 題 AI 省額度自檢清單](https://xiaobu-studio.pages.dev/free-checklist/?utm_source=github&utm_medium=muse_game_buddy&utm_campaign=oss_readme)
+
 ## 開發
 
 ```bash

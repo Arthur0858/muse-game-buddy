@@ -94,6 +94,18 @@
 
 ---
 
+## 더 알아보기
+
+- [사용 예시](docs/USAGE-EXAMPLES.md)(영어): 게임 동반, 일상 대화, 생활 지원, 캐릭터 공유 코드, 업그레이드, 버그 신고.
+- [아키텍처 다이어그램(Mermaid)](docs/ARCHITECTURE.md)(영어): 구성 요소, 자동 지켜보기 게이트, 한 번의 대화 흐름.
+- [휴대폰 실기기 점검: 약 3분](VERIFY-CHECKLIST.md)
+
+## 小步造物의 무료 리소스
+
+- [小步造物 웹사이트](https://xiaobu-studio.pages.dev/?utm_source=github&utm_medium=muse_game_buddy&utm_campaign=oss_readme)
+- [무료 브라우저 도구](https://xiaobu-studio.pages.dev/tools/?utm_source=github&utm_medium=muse_game_buddy&utm_campaign=oss_readme)
+- [무료 AI 크레딧 10항목 자가 점검 리스트](https://xiaobu-studio.pages.dev/free-checklist/?utm_source=github&utm_medium=muse_game_buddy&utm_campaign=oss_readme)
+
 ## 개발
 
 ```bash
